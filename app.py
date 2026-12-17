@@ -53,3 +53,36 @@ for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
+
+# Handle user input and generate AI response
+
+if prompt := st.chat_input("Ask me anything..."):
+
+    # Save user message
+    st.session_state.messages.append(
+        {"role": "user", "content": prompt}
+    )
+
+    with st.chat_message("user"):
+        st.markdown(prompt)
+
+    # Generate AI response
+    with st.chat_message("assistant"):
+        with st.spinner("Thinking..."):
+            try:
+                response = client.responses.create(
+                    model=model,
+                    input=st.session_state.messages
+                )
+
+                answer = response.output_text
+
+            except Exception as exc:
+                answer = f"Something went wrong: {exc}"
+
+        st.markdown(answer)
+
+    # Save assistant response
+    st.session_state.messages.append(
+        {"role": "assistant", "content": answer}
+    )
