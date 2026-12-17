@@ -86,3 +86,17 @@ if prompt := st.chat_input("Ask me anything..."):
     st.session_state.messages.append(
         {"role": "assistant", "content": answer}
     )
+
+
+#  Clear conversation history
+
+if st.button("Clear conversation"):
+
+    st.session_state.messages = [
+        {
+            "role": "system",
+            "content": "You are a friendly, patient assistant who explains things simply."
+        }
+    ]
+
+    st.rerun()
