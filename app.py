@@ -34,3 +34,22 @@ if not api_key:
 client = OpenAI(api_key=api_key)
 
 model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+
+
+# Initialize chat history
+
+if "messages" not in st.session_state:
+    st.session_state.messages = [
+        {
+            "role": "system",
+            "content": "You are a friendly, patient assistant who explains things simply."
+        }
+    ]
+
+# Display previous chat messages
+
+for message in st.session_state.messages:
+    if message["role"] != "system":
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
